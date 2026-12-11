@@ -3,7 +3,11 @@
 A password-protected door locker built on **two ATmega32 microcontrollers** communicating over **UART**. The system is split into a user-facing **HMI ECU** and a **Control ECU** that handles all processing and decisions, and it is built on a layered architecture (Application / HAL / MCAL) with custom, reusable drivers.
 
 <!-- Replace the src below with the link GitHub gives you when you drag docs/demo.mp4 into the README editor -->
-<video src="https://github.com/user-attachments/assets/REPLACE-WITH-UPLOAD-LINK" controls width="100%"></video>
+<video src="https://github.com/user-attachments/assets/23459ca9-f73b-4510-8875-02a99a4dbe7e" controls width="100%"></video>
+
+
+
+
 
 ---
 
@@ -86,7 +90,7 @@ HMI_ECU                              Control_ECU
 
 ## Schematic
 
-![Schematic](docs/schematic.png)
+<img width="2020" height="1420" alt="Schematic" src="https://github.com/user-attachments/assets/8c94ee81-2c01-406b-bb21-feb5fa27dcbc" />
 
 ---
 
@@ -262,4 +266,4 @@ Mechatronics Engineer | Embedded Systems and Software Testing
 
 [LinkedIn](https://www.linkedin.com/in/eng-bahaa-magdy) | [GitHub](https://github.com/BahaaMagdi)
 
-*Built as the final project of the Edges software testing diploma.*
+*Built as the final project of the Edges full embedded diploma.*
