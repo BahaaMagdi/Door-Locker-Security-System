@@ -9,6 +9,8 @@ Release/
 *.sym
 *.eep
 
+!Simulation/**/*.elf
+
 # Eclipse IDE files
 .metadata/
 .settings/
