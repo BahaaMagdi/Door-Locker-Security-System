@@ -1,0 +1,32 @@
+# Build output (Eclipse / AVR-GCC)
+Debug/
+Release/
+*.o
+*.d
+*.elf
+*.map
+*.lss
+*.sym
+*.eep
+
+# Eclipse IDE files
+.metadata/
+.settings/
+.cproject.bak
+*.launch
+
+# Proteus backup and temporary files
+*.pdsbak
+Backup of *
+*.workspace
+Last Loaded*
+
+# Backup and temporary files
+*.bak
+*~
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
