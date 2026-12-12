@@ -20,7 +20,7 @@ Visual evidence for the main flows (password creation, door cycle, lockout) is s
 - **[Enter]:** the keypad key your firmware uses to confirm an entry
 - **Menu:** the main screen showing `+ : Open Door` and `- : Change Pass`
 - **Status values:** `Not run`, `Pass`, `Fail`, `Blocked`
-- Fill in the **Actual Result** and **Status** columns while testing. Cases marked *(verify)* depend on implementation details that the assignment does not define, so record what the system really does.
+
 
 ---
 
