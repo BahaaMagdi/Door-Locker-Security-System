@@ -52,29 +52,20 @@ https://github.com/user-attachments/assets/23459ca9-f73b-4510-8875-02a99a4dbe7e
 | **HMI_ECU** | Human-machine interface: takes keypad input and displays messages | 2x16 LCD, 4x4 keypad |
 | **Control_ECU** | Password checking, door control, alarm | External EEPROM (I2C), DC motor (L293D + Timer0 PWM), buzzer |
 
-The two ECUs exchange data over UART. The HMI ECU sends the entered passwords, and the Control ECU replies with the verification result.
+The system consists of two ATmega32-based ECUs communicating bidirectionally over UART. The HMI ECU handles user interaction, while the Control ECU manages password verification, persistent storage, door locking and unlocking, and alarm activation.
 
-```
-        UART
-┌───────────────┐ <───────────> ┌──────────────────┐
-│    HMI_ECU    │               │   Control_ECU    │
-│  LCD + Keypad │               │ EEPROM + Motor + │
-│               │               │      Buzzer      │
-└───────────────┘               └──────────────────┘
-```
+
+<img width="720" height="490" alt="Architecture" src="https://github.com/user-attachments/assets/cf94d64f-43ce-4b8d-80fc-b74a53df17b5" />
+
+
+
+
 
 Each ECU follows the same layered model:
 
-```
-HMI_ECU                              Control_ECU
-┌─────────────────────────┐          ┌─────────────────────────────┐
-│ Application             │          │ Application                 │
-├─────────────────────────┤          ├─────────────────────────────┤
-│ HAL: LCD, Keypad        │          │ HAL: Buzzer, EEPROM, DC-Motor│
-├─────────────────────────┤          ├─────────────────────────────┤
-│ MCAL: GPIO, UART, Timer1│          │ MCAL: GPIO, I2C, UART, Timer1│
-└─────────────────────────┘          └─────────────────────────────┘
-```
+<img width="2000" height="1240" alt="Architecture Layered Model" src="https://github.com/user-attachments/assets/2a0e074e-5a25-44b7-83e8-b9f19be7bc51" />
+
+
 
 ---
 
@@ -143,22 +134,10 @@ void Timer1_init(const Timer1_ConfigType *Config_Ptr);
 
 ## Project Structure
 
-```
-Door-Locker-Security-System/
-├── HMI_ECU/
-│   ├── APP/
-│   ├── HAL/            # LCD, Keypad
-│   ├── MCAL/           # GPIO, UART, Timer1
-│   └── common/         # std_types.h, common_macros.h
-├── Control_ECU/
-│   ├── APP/
-│   ├── HAL/            # Buzzer, DC_Motor, EEPROM
-│   ├── MCAL/           # GPIO, I2C, UART, Timer1, PWM (Timer0)
-│   └── common/
-├── Simulation/         # Proteus project and .hex files
-├── docs/               # Screenshots, diagrams, demo GIF
-└── README.md
-```
+
+<img width="2000" height="1580" alt="project structure" src="https://github.com/user-attachments/assets/25c1dbc5-897f-4ae8-868c-ecd023e61717" />
+
+
 
 ---
 
