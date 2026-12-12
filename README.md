@@ -202,7 +202,7 @@ The simulation uses a simple DC motor model, which has no RPM or speed readout. 
 
 ## Test Scenarios
 
-The table below lists every test scenario with its expected result. The full breakdown of each test case, including preconditions, step-by-step instructions, and result tracking, is in [docs/test-cases.md](docs/test-cases.md).
+The table below lists every test scenario with its expected result. The full breakdown of each test case, including preconditions, step-by-step instructions, and result tracking, is in [Docs/test-cases.md](Docs/test-cases.md).
 
 | ID | Scenario | Expected result |
 |----|----------|-----------------|
