@@ -8,9 +8,9 @@
 | Project | Door Locker Security System |
 | Document | Software Requirements Specification |
 | Author | Bahaa Magdy |
-| Version | 1.0 |
+| Version | 1.1 |
 | Date | 25 December 2026 |
-| Status | Approved educational project baseline; open clarifications listed in Section 8 |
+| Status | Approved educational project baseline; all six initial clarifications resolved |
 | Requirements Source | Final_Project.pdf |
 | Specification Author | Eng. Mohamed Tarek |
 
@@ -97,6 +97,14 @@ The Control ECU is responsible for system processing, password validation, EEPRO
 | FR-17 | The system shall not accept keypad input during the security lockout period. | Page 5 |
 | FR-18 | After completion of the security lockout period, the system shall deactivate the alarm and return to the main menu. | Page 5 |
 
+### 5.6 Password Persistence — Additional Agreed Requirement
+
+| ID | Requirement | Source |
+|---|---|---|
+| FR-19 | Following a system restart or power cycle, if a previously confirmed valid password is stored in EEPROM, the system shall reuse that password and proceed to the main menu without requesting password creation again. Subsequent authentication shall use the stored password. If no valid initialized password exists on first use, the password creation process shall be initiated. | Project-owner-approved clarification CLR-02 |
+
+FR-19 is an additional educational project requirement, not an explicit requirement in the original instructor specification.
+
 ## 6. Software Driver Requirements
 
 ### DRV-01 — GPIO Driver
@@ -127,7 +135,7 @@ The Control ECU is responsible for system processing, password validation, EEPRO
 ### DRV-04 — DC Motor Driver
 
 - The DC motor driver shall be based on the driver implemented in the fan controller project.
-- The motor shall operate at maximum speed during the required rotation phases using Timer0 PWM.
+- The motor shall operate at maximum speed (100% commanded PWM duty cycle) during the required rotation phases for verification of the instructor specification. A separately identified 50% PWM demonstration configuration is permitted for visual clarity, but does not satisfy DRV-04 verification.
 - The motor shall be connected to the Control ECU.
 - The motor connection pins may be selected by the developer.
 
@@ -261,24 +269,42 @@ All three functions shall have a `void` return type.
 | Category | Requirement Groups |
 |---|---:|
 | System Requirements | 4 |
-| Functional Requirements | 18 |
+| Functional Requirements — instructor specification | 18 |
 | Software Driver Requirements | 12 |
-| **Total** | **34** |
+| Subtotal — original instructor requirement groups | 34 |
+| Additional Agreed Functional Requirement (FR-19) | 1 |
+| **Total — agreed educational baseline** | **35** |
 
 Each driver requirement group may contain multiple individually verifiable conditions.
 
 ## 8. Requirements Clarifications
 
-The following points are not fully defined in the original specification and require clarification before establishing definitive acceptance criteria.
+The following decisions have been agreed by the project owner to establish clear acceptance criteria. Decisions beyond the instructor specification are identified separately.
 
-| ID | Clarification | Status |
+| ID | Resolution | Status |
 |---|---|---|
-| CLR-01 | Determine acceptable timing tolerances for the 15-second, 3-second and 60-second operations. | Open |
-| CLR-02 | Determine whether an existing EEPROM password shall be reused following a system restart or power cycle. | Open |
-| CLR-03 | Define the expected behavior when communication between ECUs is interrupted. | Open |
-| CLR-04 | Define the required behavior if EEPROM communication or storage fails. | Open |
-| CLR-05 | Confirm whether the simulation-specific 50% PWM setting is an approved deviation from the maximum-speed requirement. | Open |
-| CLR-06 | Confirm permitted LCD message abbreviations where the specified wording exceeds the available display width. | Open |
+| CLR-01 | Use the approved simulation-time tolerances listed in Section 8.1. | Closed |
+| CLR-02 | Reuse the previously confirmed valid EEPROM password after restart or power cycle; see additional requirement FR-19. | Closed |
+| CLR-03 | UART communication fault recovery is not a mandatory requirement of the original specification and remains an optional enhancement. Normal communication between both ECUs remains in scope. | Closed — optional |
+| CLR-04 | EEPROM communication and storage fault recovery are not mandatory requirements of the original specification and remain optional enhancements. Normal EEPROM read/write and password verification remain in scope. | Closed — optional |
+| CLR-05 | Use the 100% PWM verification configuration for DRV-04; a separately identified 50% PWM configuration may be used for demonstrations. | Closed |
+| CLR-06 | Readable LCD message abbreviations are acceptable when they preserve the intended meaning, indicate the correct system state and appear during the required operation. | Closed |
+
+### 8.1 Approved Timing Acceptance Criteria
+
+| Operation | Requirement | Nominal duration | Tolerance | Acceptable simulation-time range |
+|---|---|---:|---:|---:|
+| Unlocking | FR-08 | 15 s | ±0.5 s | 14.5–15.5 s |
+| Holding | FR-09 | 3 s | ±0.5 s | 2.5–3.5 s |
+| Locking | FR-10 | 15 s | ±0.5 s | 14.5–15.5 s |
+| Buzzer activation | FR-15 | 60 s | ±1 s | 59–61 s |
+| LCD lockout error message | FR-16 | 60 s | ±1 s | 59–61 s |
+
+The acceptance ranges are inclusive and are project-owner-approved QA tolerances. They are not stated in the original instructor specification. Measure using simulation time with sufficient resolution.
+
+### 8.2 LCD Message Acceptance Criteria
+
+Exact reproduction of the instructor's wording is not mandatory if the displayed text is readable and communicates the intended state, fits the available 2×16 LCD display, and appears during the correct operation. For example, `plz enter pass:` may be accepted as a meaningful password-entry prompt.
 
 Implementation-specific behavior shall not automatically be considered an approved requirement.
 
@@ -323,3 +349,4 @@ Eng. Mohamed Tarek, Final Project — Door Locker Security System, original embe
 |---|---|---|---|
 | 0.1 | 25 December 2026 | Bahaa Magdy | Initial draft derived from the original instructor specification. |
 | 1.0 | 25 December 2026 | Bahaa Magdy | Approved educational project baseline; clarified simulation scope and removed door position sensors from proposed enhancements. |
+| 1.1 | 25 December 2026 | Bahaa Magdy | Approved revision recording all six clarification decisions and adding FR-19 as a supplementary requirement. |

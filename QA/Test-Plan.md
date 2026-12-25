@@ -9,10 +9,10 @@
 | Document | Software Test Plan |
 | Document ID | TP-DLSS-001 |
 | Author | Bahaa Magdy |
-| Version | 1.0 |
+| Version | 1.1 |
 | Date | 25 December 2026 |
 | Status | Approved |
-| Requirements Baseline | Requirements.md v1.0 |
+| Requirements Baseline | Requirements.md v1.1 |
 | Testing Approach | Risk-Based, Requirements-Based Testing |
 | Testing Framework | ISTQB CTFL v4 Principles |
 
@@ -32,7 +32,7 @@ The objectives of testing are to:
 - Validate the functional behavior of the complete system.
 - Identify defects in software components and integrated functionality.
 - Verify communication between the HMI ECU and Control ECU.
-- Verify password creation, confirmation, authentication and modification.
+- Verify password creation, confirmation, authentication, modification and reuse of a valid stored password after restart.
 - Validate door motor direction, timing and PWM control.
 - Verify alarm activation and security lockout behavior.
 - Evaluate the required software driver interfaces and functionality.
@@ -48,6 +48,7 @@ The objectives of testing are to:
 | Password creation | Five-digit input, masking, confirmation and EEPROM storage |
 | Authentication | Valid and invalid passwords, attempt limits and authorization |
 | Password modification | Existing password validation and new password confirmation |
+| Password persistence (FR-19) | Reuse of a previously confirmed valid EEPROM password after system restart or power cycle |
 | Main menu | Display and selection of available operations |
 | Motor control | Rotation direction, duration, holding phase and PWM duty cycle |
 | Alarm | Buzzer activation and duration |
@@ -65,7 +66,7 @@ The following documents and technical artifacts shall be used during test analys
 | Reference | Description |
 |---|---|
 | `Final_Project.pdf` | Original instructor-provided project specification |
-| [Requirements.md](Requirements.md) | Approved Software Requirements Specification, Version 1.0 |
+| [Requirements.md](Requirements.md) | Approved Software Requirements Specification, Version 1.1 |
 | [README.md](../README.md) | System architecture and implementation documentation |
 | [Existing test cases](../Docs/test-cases.md) | Previously designed functional test cases |
 | HMI ECU source code | Application and peripheral driver implementation |
@@ -91,7 +92,7 @@ Unclear requirements shall be documented and resolved before assigning definitiv
 ### 6.2 Control ECU
 
 - Control application logic.
-- Password comparison and storage.
+- Password comparison, storage and reuse following restart.
 - DC motor driver.
 - Timer0 PWM driver.
 - Buzzer driver.
@@ -260,17 +261,17 @@ Timing measurements shall be based on simulation time rather than computer wall-
 
 The following operations shall be measured:
 
-| Operation | Nominal Requirement |
-|---|---:|
-| Unlocking rotation | 15 seconds |
-| Holding phase | 3 seconds |
-| Locking rotation | 15 seconds |
-| Buzzer activation | 60 seconds |
-| LCD lockout error message | 60 seconds |
+| Operation | Nominal requirement | Approved tolerance | Acceptable simulation-time range |
+|---|---:|---:|---:|
+| Unlocking rotation | 15 s | ±0.5 s | 14.5–15.5 s |
+| Holding phase | 3 s | ±0.5 s | 2.5–3.5 s |
+| Locking rotation | 15 s | ±0.5 s | 14.5–15.5 s |
+| Buzzer activation | 60 s | ±1 s | 59–61 s |
+| LCD lockout error message | 60 s | ±1 s | 59–61 s |
 
-The acceptable timing tolerances remain subject to clarification CLR-01.
+The acceptance ranges are inclusive and are defined by approved clarification CLR-01 in Requirements.md. Record the measured simulation time and measurement resolution.
 
-PWM shall be evaluated using the motor driver's enable signal and the configured duty cycle.
+PWM shall be evaluated using the motor driver's enable signal and the configured duty cycle. DRV-04 shall be verified using a separately identified firmware configuration commanding 100% duty cycle during rotation. The original 50% baseline shall be recorded as a deviation from DRV-04 rather than a passing result. A 50% demonstration configuration may be retained for visual clarity; its firmware version and configuration shall be recorded. Any firmware configuration change shall follow the agreed change-control process.
 
 Motor rotation direction shall be observed using the available simulation model. Actual motor RPM and physical door position cannot be quantitatively verified using the current simulation configuration.
 
@@ -293,6 +294,8 @@ Test data shall be synthetic and suitable for repeatable simulation-based testin
 | TD-11 | Empty input | No digits entered |
 | TD-12 | Authentication attempt boundaries | 1, 2 and 3 incorrect attempts |
 | TD-13 | PWM test values | 0%, 50% and 100% duty cycle |
+| TD-14 | Persisted credential | Previously confirmed password 12345 in EEPROM; restart both ECUs |
+| TD-15 | Initial setup state | EEPROM with no valid initialized password |
 
 Required EEPROM and system states shall be established during test preparation.
 
@@ -338,6 +341,7 @@ These ratings are qualitative estimates for the educational project and shall be
 | PR-08 | Incorrect PWM duty cycle | 3 | 2 | 6 | Oscilloscope measurements |
 | PR-09 | Incorrect keypad input detection | 2 | 2 | 4 | Input handling and boundary testing |
 | PR-10 | Incorrect LCD status messages | 2 | 2 | 4 | Display and state transition verification |
+| PR-11 | Existing EEPROM password not reused after restart | 3 | 2 | 6 | Restart and subsequent authentication tests against FR-19 |
 
 ### 10.3 Project Risks
 
@@ -350,20 +354,18 @@ These ratings are qualitative estimates for the educational project and shall be
 | JR-05 | Insufficient time for complete test execution | 2 | 2 | 4 | Risk-based prioritization and progress monitoring |
 | JR-06 | Incomplete test evidence | 2 | 2 | 4 | Standardized execution records and evidence naming |
 
-### 10.4 Open Requirements Clarifications
+### 10.4 Resolved Requirements Clarifications
 
-The following items shall be tracked using the corresponding clarification IDs in the approved requirements specification:
+| ID | Agreed decision | Effect on testing |
+|---|---|---|
+| CLR-01 | Approved timing tolerance ranges | Use Section 8.4 for timing verdicts. |
+| CLR-02 | Reuse the stored valid password after restart | Verify supplementary requirement FR-19 using persisted-password and initial-setup scenarios. |
+| CLR-03 | UART fault recovery is optional | Test normal UART communication; fault recovery is not a mandatory acceptance criterion. |
+| CLR-04 | EEPROM fault recovery is optional | Test normal EEPROM operations; fault recovery is not a mandatory acceptance criterion. |
+| CLR-05 | Verify at 100% PWM; 50% for demonstration | Assess DRV-04 using the 100% verification configuration; retain the 50% baseline result as a deviation. |
+| CLR-06 | Meaningful, readable LCD abbreviations permitted | Verify intended message meaning, display readability and the appropriate system state and timing. |
 
-- CLR-01: Timing tolerances.
-- CLR-02: Password reuse after restart.
-- CLR-03: Interrupted ECU communication.
-- CLR-04: EEPROM communication and storage failures.
-- CLR-05: Simulation-specific PWM deviation.
-- CLR-06: Permitted LCD message abbreviations.
-
-Tests affected by unresolved acceptance criteria may be performed for exploratory or measurement purposes. Their definitive compliance status shall remain pending clarification where necessary.
-
-The simulation-specific 50% PWM setting shall not be treated as compliant with DRV-04 unless the deviation is explicitly approved and documented.
+All six initial clarifications are resolved. Any newly identified ambiguity shall be documented and resolved before assigning a definitive verdict where necessary.
 
 ## 11. Entry and Exit Criteria
 
@@ -408,7 +410,7 @@ The initial cycle may be completed with unresolved defects. Completion of testin
 
 The system may be reported as conforming to the agreed educational baseline only when:
 
-- All 34 requirement groups are mapped to appropriate verification activities.
+- All 35 agreed requirement groups (34 original instructor groups plus FR-19) are mapped to appropriate verification activities.
 - All mandatory conditions within those groups have been satisfactorily verified.
 - No unresolved critical or high-severity defects remain against the mandatory requirements.
 - Required confirmation and regression tests have been completed successfully.
@@ -546,14 +548,14 @@ The following metrics shall be collected:
 | Not Run Tests | Number of cases awaiting execution |
 | Execution Rate | Executed tests ÷ planned tests × 100 |
 | Pass Rate | Passed tests ÷ executed tests × 100 |
-| Requirement Mapping Coverage | Requirement groups mapped to verification activities ÷ 34 × 100 |
-| Requirement Verification Coverage | Fully verified requirement groups ÷ 34 × 100 |
+| Requirement Mapping Coverage | Requirement groups mapped to verification activities ÷ 35 × 100 |
+| Requirement Verification Coverage | Fully verified requirement groups ÷ 35 × 100 |
 | Defect Count | Number of recorded defects by severity and status |
 | Testing Effort | Actual time spent on testing activities |
 
 Pass rate shall be reported as not applicable when no tests have been executed.
 
-A requirement group shall be considered fully verified only when all its mandatory conditions have satisfied the applicable verification criteria. Approved deviations shall be reported separately.
+A requirement group shall be considered fully verified only when all its mandatory conditions have satisfied the applicable verification criteria. Approved deviations shall be reported separately. Coverage against the 34 original instructor requirement groups shall also be reported separately from verification of additional requirement FR-19.
 
 ### 16.2 Test Status Definitions
 
@@ -643,12 +645,12 @@ The existing `Docs/test-cases.md` file contains 24 test cases currently marked a
 - Testing is limited to static verification and the available Proteus simulation environment.
 - Certain driver-level test scenarios may require separately prepared test firmware.
 - No independent testing team is assigned.
-- All unresolved requirement clarifications shall remain visible in test reporting.
+- Any newly identified requirement clarification shall be documented and remain visible in test reporting until resolved.
 
 ## 20. References
 
 1. Eng. Mohamed Tarek, Final Project — Door Locker Security System, original embedded systems course specification.
-2. [Software Requirements Specification, Version 1.0](Requirements.md).
+2. [Software Requirements Specification, Version 1.1](Requirements.md).
 3. [ISTQB Certified Tester Foundation Level Syllabus v4.0.1](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf), particularly Chapters 1, 3, 4 and 5.
 4. ATmega32 microcontroller datasheet.
 5. Door Locker Security System GitHub repository and associated implementation documentation.
@@ -666,3 +668,4 @@ The existing `Docs/test-cases.md` file contains 24 test cases currently marked a
 | 0.1 | 25 December 2026 | Bahaa Magdy | Initial test plan based on the approved requirements specification and ISTQB CTFL v4 principles. |
 | 0.2 | 25 December 2026 | Bahaa Magdy | Simplified scope and contextual statements to align with the educational purpose of the project while retaining relevant simulation limitations. |
 | 1.0 | 25 December 2026 | Bahaa Magdy | Approved test plan published to the project repository. |
+| 1.1 | 25 December 2026 | Bahaa Magdy | Approved revision aligning the test plan with clarified acceptance criteria and additional requirement FR-19. |
