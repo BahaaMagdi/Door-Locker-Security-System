@@ -9,24 +9,24 @@
 | Document | Software Test Plan |
 | Document ID | TP-DLSS-001 |
 | Author | Bahaa Magdy |
-| Version | 1.1 |
+| Version | 1.2 |
 | Date | 25 December 2026 |
 | Status | Approved |
-| Requirements Baseline | Requirements.md v1.1 |
+| Requirements Baseline | Requirements.md v1.2 (editorial revision of approved v1.1; requirements unchanged) |
 | Testing Approach | Risk-Based, Requirements-Based Testing |
 | Testing Framework | ISTQB CTFL v4 Principles |
 
 ## 2. Introduction
 
-The purpose of this test plan is to define the approach, scope, resources, activities and completion criteria for testing the Door Locker Security System.
+I prepared this test plan to define the approach, scope, resources, activities and completion criteria for testing my Door Locker Security System.
 
-The system is an educational embedded software project consisting of two ATmega32 microcontrollers communicating through UART and implementing a layered software architecture.
+I developed this educational embedded software project using two ATmega32 microcontrollers, UART communication and a layered software architecture. My objective is to apply structured software testing practices to the existing project.
 
-Testing activities are based on the original educational project specification and conducted through static verification and Proteus simulation.
+Testing will be based on the original course specification and the approved requirements, using static verification and Proteus simulation.
 
 ## 3. Test Objectives
 
-The objectives of testing are to:
+My testing objectives are to:
 
 - Verify compliance with the approved Software Requirements Specification.
 - Validate the functional behavior of the complete system.
@@ -61,12 +61,12 @@ The objectives of testing are to:
 
 ## 5. Test Basis
 
-The following documents and technical artifacts shall be used during test analysis and design:
+I will use the following documents and technical artifacts during test analysis and design:
 
 | Reference | Description |
 |---|---|
 | `Final_Project.pdf` | Original instructor-provided project specification |
-| [Requirements.md](Requirements.md) | Approved Software Requirements Specification, Version 1.1 |
+| [Requirements.md](Requirements.md) | Software Requirements Specification, Version 1.2 (editorial revision; v1.1 requirements unchanged) |
 | [README.md](../README.md) | System architecture and implementation documentation |
 | [Existing test cases](../Docs/test-cases.md) | Previously designed functional test cases |
 | HMI ECU source code | Application and peripheral driver implementation |
@@ -74,9 +74,9 @@ The following documents and technical artifacts shall be used during test analys
 | Proteus project | System simulation and peripheral connections |
 | ATmega32 datasheet | Technical verification of microcontroller behavior |
 
-If an inconsistency exists between the implemented behavior and approved requirements, the approved requirements shall be used as the primary basis for expected results.
+I will derive expected results from the approved requirements rather than the behavior of the current implementation. If the two differ, the requirements take precedence.
 
-Unclear requirements shall be documented and resolved before assigning definitive acceptance verdicts.
+I will document and resolve unclear requirements before assigning definitive acceptance verdicts.
 
 ## 6. Test Items
 
@@ -115,9 +115,7 @@ Unclear requirements shall be documented and resolved before assigning definitiv
 
 ### 7.1 Static Testing
 
-Static testing shall be performed without executing the firmware.
-
-Activities include:
+I will perform static testing without executing the firmware. The activities include:
 
 - Requirements review.
 - Source-code inspection.
@@ -127,15 +125,11 @@ Activities include:
 - Documentation consistency review.
 - Identification of incorrect register configurations and control-flow behavior.
 
-Findings from static testing shall be distinguished from defects reproduced during dynamic testing.
-
-The initial source-code audit has already been performed. Identified findings shall be reviewed against the approved requirements and tracked for further verification.
+I will distinguish static review findings from defects reproduced during dynamic testing. The initial source-code audit is complete; I will review its findings against the approved requirements and track them for further verification.
 
 ### 7.2 Dynamic Testing
 
-Dynamic testing shall be performed by executing the firmware in the Proteus simulation environment.
-
-Activities include:
+I will perform dynamic testing by executing the firmware in the Proteus simulation environment. The activities include:
 
 - Functional testing.
 - Component testing.
@@ -145,7 +139,7 @@ Activities include:
 - Confirmation testing.
 - Regression testing.
 
-The initial dynamic testing cycle shall primarily use manual test execution. Automated tests may be introduced in a later, separately approved phase.
+I will use primarily manual test execution for the initial dynamic testing cycle. I may introduce automated tests in a separate, later phase following approval.
 
 ### 7.3 Test Levels
 
@@ -156,7 +150,7 @@ The initial dynamic testing cycle shall primarily use manual test execution. Aut
 | System Testing | Verify complete end-to-end behavior | Password authentication followed by door operation |
 | Requirements-Based Acceptance Assessment | Evaluate compliance with the educational specification | Verification of mandatory functional requirements |
 
-Component-level verification may require isolated test firmware or controlled test harnesses. Such test artifacts shall be kept separate from the original firmware baseline.
+Component-level verification may require isolated test firmware or controlled test harnesses. I will keep these test artifacts separate from the original firmware baseline.
 
 ### 7.4 Test Types
 
@@ -171,7 +165,7 @@ Component-level verification may require isolated test firmware or controlled te
 
 ### 7.5 Test Design Techniques
 
-Test cases shall be designed using appropriate techniques, including:
+I will select appropriate test design techniques, including:
 
 - Equivalence partitioning.
 - Boundary value analysis.
@@ -182,11 +176,11 @@ Test cases shall be designed using appropriate techniques, including:
 - Error guessing.
 - Exploratory testing.
 
-The selection of techniques shall depend on the requirement, associated risk and available testing environment.
+Technique selection will depend on the requirement, associated risk and available testing environment.
 
 ### 7.6 Test Case Prioritization
 
-Test cases shall be prioritized according to the following classifications:
+I will prioritize test cases using the following classifications:
 
 | Priority | Description |
 |---|---|
@@ -194,11 +188,11 @@ Test cases shall be prioritized according to the following classifications:
 | P2 — Medium | Supporting functionality, input handling and peripheral behavior |
 | P3 — Low | Lower-risk or optional exploratory scenarios |
 
-Test execution shall also consider dependencies. For example, successful password initialization is required before many authentication and door operation tests can be performed.
+I will also account for dependencies when planning test execution. For example, successful password initialization is required before many authentication and door operation tests can be performed.
 
 ### 7.7 Confirmation and Regression Strategy
 
-After a defect is corrected:
+After a defect is corrected, I will:
 
 1. Re-execute the test case that revealed the original defect.
 2. Verify the corrected behavior against the approved requirement.
@@ -206,7 +200,7 @@ After a defect is corrected:
 4. Record the new firmware version, actual result and evidence.
 5. Update the defect status based on the verification result.
 
-Changes to shared drivers shall be evaluated for possible effects on both ECUs.
+I will evaluate changes to shared drivers for possible effects on both ECUs.
 
 ## 8. Test Environment
 
@@ -237,15 +231,15 @@ Changes to shared drivers shall be evaluated for possible effects on both ECUs.
 | Markdown | Test documentation |
 | GitHub Issues | Optional defect tracking after approval |
 
-Exact software versions, compiler options and simulation settings shall be recorded during environment preparation.
+I will record the exact software versions, compiler options and simulation settings when preparing the test environment.
 
 ### 8.3 Firmware Baseline
 
-The initial repository baseline for this test plan is commit:
+I identified the following commit as the initial firmware baseline for this test plan:
 
 `0c13cf141a5ca41d58840eb3ece71b31a1ca0d39`
 
-Before dynamic testing:
+Before dynamic testing, I will:
 
 - Build both ECUs from the identified source revision.
 - Record the compiler version and build configuration.
@@ -253,13 +247,11 @@ Before dynamic testing:
 - Confirm that both MCU frequencies are set to 8 MHz.
 - Record the exact firmware artifacts used.
 
-Existing simulation binaries shall not be assumed to match the source code without verification.
+I will not assume that existing simulation binaries match the source code without verification.
 
 ### 8.4 Timing and PWM Measurements
 
-Timing measurements shall be based on simulation time rather than computer wall-clock time.
-
-The following operations shall be measured:
+I will measure the following operation durations using simulation time rather than computer wall-clock time:
 
 | Operation | Nominal requirement | Approved tolerance | Acceptable simulation-time range |
 |---|---:|---:|---:|
@@ -269,15 +261,15 @@ The following operations shall be measured:
 | Buzzer activation | 60 s | ±1 s | 59–61 s |
 | LCD lockout error message | 60 s | ±1 s | 59–61 s |
 
-The acceptance ranges are inclusive and are defined by approved clarification CLR-01 in Requirements.md. Record the measured simulation time and measurement resolution.
+The inclusive acceptance ranges are defined by clarification CLR-01 in Requirements.md. I will record the measured simulation time and measurement resolution.
 
-PWM shall be evaluated using the motor driver's enable signal and the configured duty cycle. DRV-04 shall be verified using a separately identified firmware configuration commanding 100% duty cycle during rotation. The original 50% baseline shall be recorded as a deviation from DRV-04 rather than a passing result. A 50% demonstration configuration may be retained for visual clarity; its firmware version and configuration shall be recorded. Any firmware configuration change shall follow the agreed change-control process.
+I will assess PWM using the motor driver's enable signal and configured duty cycle. To verify DRV-04, I will use a separately identified firmware configuration that commands 100% duty cycle during rotation. I will record the original 50% baseline as a deviation from DRV-04, not as a passing result. I may retain a 50% demonstration configuration for visual clarity, provided its firmware version and configuration are recorded. Any firmware configuration change will follow the documented change-control process.
 
-Motor rotation direction shall be observed using the available simulation model. Actual motor RPM and physical door position cannot be quantitatively verified using the current simulation configuration.
+I will observe motor rotation direction using the available simulation model. Actual motor RPM and physical door position cannot be quantitatively verified using the current simulation configuration.
 
 ## 9. Test Data
 
-Test data shall be synthetic and suitable for repeatable simulation-based testing.
+I will use synthetic test data suitable for repeatable simulation-based testing.
 
 | Data ID | Description | Example |
 |---|---|---|
@@ -297,21 +289,21 @@ Test data shall be synthetic and suitable for repeatable simulation-based testin
 | TD-14 | Persisted credential | Previously confirmed password 12345 in EEPROM; restart both ECUs |
 | TD-15 | Initial setup state | EEPROM with no valid initialized password |
 
-Required EEPROM and system states shall be established during test preparation.
+I will establish the required EEPROM and system states during test preparation.
 
-Each test case shall define its preconditions, input data and expected result to ensure repeatability.
+I will define the preconditions, input data and expected result for each test case to ensure repeatability.
 
 ## 10. Risk Management
 
-Risk-based testing shall be used to prioritize verification activities.
+I will use risk-based testing to prioritize verification activities.
 
 ### 10.1 Risk Assessment Method
 
-Risk level shall be calculated using:
+I will calculate risk levels using:
 
 **Risk Score = Likelihood × Impact**
 
-Both likelihood and impact shall be rated on a scale from 1 to 3.
+I will rate both likelihood and impact on a scale from 1 to 3.
 
 | Rating | Likelihood | Impact |
 |---|---|---|
@@ -325,7 +317,7 @@ Both likelihood and impact shall be rated on a scale from 1 to 3.
 | 3–4 | Medium |
 | 6–9 | High |
 
-These ratings are qualitative estimates for the educational project and shall be reassessed as testing progresses.
+These ratings are my qualitative estimates for the educational project. I will reassess them as testing progresses.
 
 ### 10.2 Product Risks
 
@@ -350,7 +342,7 @@ These ratings are qualitative estimates for the educational project and shall be
 | JR-01 | Differences between simulation binaries and source code | 3 | 3 | 9 | Rebuild and record firmware versions |
 | JR-02 | Ambiguous requirements or acceptance criteria | 3 | 3 | 9 | Maintain and resolve the requirements clarification register |
 | JR-03 | Proteus simulation limitations | 2 | 3 | 6 | Document simulation limitations and identify tests that cannot reach a valid verdict |
-| JR-04 | Testing performed by the original developer | 3 | 2 | 6 | Structured reviews, requirements-based tests and documented evidence |
+| JR-04 | Limited test independence (I am also the original developer) | 3 | 2 | 6 | Structured reviews, requirements-based tests and documented evidence |
 | JR-05 | Insufficient time for complete test execution | 2 | 2 | 4 | Risk-based prioritization and progress monitoring |
 | JR-06 | Incomplete test evidence | 2 | 2 | 4 | Standardized execution records and evidence naming |
 
@@ -365,7 +357,7 @@ These ratings are qualitative estimates for the educational project and shall be
 | CLR-05 | Verify at 100% PWM; 50% for demonstration | Assess DRV-04 using the 100% verification configuration; retain the 50% baseline result as a deviation. |
 | CLR-06 | Meaningful, readable LCD abbreviations permitted | Verify intended message meaning, display readability and the appropriate system state and timing. |
 
-All six initial clarifications are resolved. Any newly identified ambiguity shall be documented and resolved before assigning a definitive verdict where necessary.
+I have resolved all six initial clarifications. I will document any newly identified ambiguity and resolve it before assigning a definitive verdict where necessary.
 
 ## 11. Entry and Exit Criteria
 
@@ -393,7 +385,7 @@ All six initial clarifications are resolved. Any newly identified ambiguity shal
 - Test prerequisites and dependencies established.
 - Basic smoke testing completed for dependent functional scenarios.
 
-If a smoke test fails, the blocking defect shall be recorded, and dependent scenarios shall be marked as blocked rather than failed without execution.
+If a smoke test fails, I will record the blocking defect and mark dependent scenarios as Blocked rather than Fail without execution.
 
 ### 11.4 Initial Test Cycle Exit Criteria
 
@@ -404,11 +396,11 @@ If a smoke test fails, the blocking defect shall be recorded, and dependent scen
 - Requirement coverage and remaining risks have been assessed.
 - A test progress or completion report has been prepared.
 
-The initial cycle may be completed with unresolved defects. Completion of testing does not imply that all requirements have passed verification.
+I may complete the initial test cycle with unresolved defects, provided the completion criteria are satisfied. Completion of testing does not imply that all requirements have passed verification.
 
 ### 11.5 Final Educational Conformance Criteria
 
-The system may be reported as conforming to the agreed educational baseline only when:
+I will report the system as conforming to the agreed educational baseline only when:
 
 - All 35 agreed requirement groups (34 original instructor groups plus FR-19) are mapped to appropriate verification activities.
 - All mandatory conditions within those groups have been satisfactorily verified.
@@ -417,7 +409,7 @@ The system may be reported as conforming to the agreed educational baseline only
 - Any exceptions or approved deviations are explicitly documented.
 - Unresolved clarifications affecting conformance have been addressed.
 
-If these conditions cannot be met, the completion report shall state the remaining nonconformities, limitations and residual risks.
+If these conditions cannot be met, I will document the remaining nonconformities, limitations and residual risks in the completion report.
 
 ## 12. Suspension and Resumption Criteria
 
@@ -442,7 +434,7 @@ Independent test cases may continue where the blocking condition does not affect
 
 ### 13.1 Defect Reporting
 
-Each defect report shall contain, where applicable:
+I will include the following information in each defect report, where applicable:
 
 - Unique defect ID.
 - Defect title and description.
@@ -458,7 +450,7 @@ Each defect report shall contain, where applicable:
 - Priority.
 - Current status.
 
-Static findings shall not be represented as dynamically reproduced defects unless execution evidence is available.
+I will not classify static findings as dynamically reproduced defects without execution evidence.
 
 ### 13.2 Defect Severity
 
@@ -469,7 +461,7 @@ Static findings shall not be represented as dynamically reproduced defects unles
 | Medium | Partial functional failure or incorrect supporting behavior |
 | Low | Minor issue with limited functional impact |
 
-Severity shall be assessed according to the defect's impact on the approved project requirements, intended functionality and testing objectives.
+I will assess severity according to the defect's impact on the approved project requirements, intended functionality and testing objectives.
 
 ### 13.3 Defect Priority
 
@@ -483,7 +475,7 @@ Severity represents the impact of the defect, while priority represents the urge
 
 ### 13.4 Defect Life Cycle
 
-The proposed defect workflow is:
+I will use the following defect workflow:
 
 New → Reviewed → Assigned → In Progress → Fixed → Confirmation Testing → Closed
 
@@ -495,7 +487,7 @@ Alternative statuses may include:
 - Needs Clarification.
 - Not Reproduced.
 
-Deferred or rejected defects shall have a documented reason.
+I will document the reason for deferring or rejecting a defect.
 
 ## 14. Roles and Responsibilities
 
@@ -507,13 +499,13 @@ Deferred or rejected defects shall have a documented reason.
 | Developer | Investigate and correct firmware defects |
 | Reviewer | Review requirements, test documentation and defect evidence |
 
-As this is an individual educational portfolio project, Bahaa Magdy may perform multiple roles.
+As the original developer and owner of this individual educational portfolio project, I am responsible for the project and its QA activities. I may perform the test analyst, test engineer, developer and reviewer roles listed above.
 
-The limited independence of testing shall be documented. The instructor's specification serves as the requirements authority, but additional instructor participation or approval is not assumed.
+Because I also developed the system, the testing has limited independence. I will document that limitation and use structured reviews, requirements-based tests and recorded evidence to reduce potential bias. The instructor's specification remains the requirements authority; I do not assume additional instructor participation or approval.
 
 ## 15. Test Schedule and Resources
 
-Testing shall be organized into the following milestones.
+I have organized the testing work into the following milestones:
 
 | Phase | Activity | Estimated Effort |
 |---|---|---:|
@@ -526,17 +518,17 @@ Testing shall be organized into the following milestones.
 | 7 | Test completion report | 1 hour |
 | **Total** | **Estimated testing effort** | **12–20 hours** |
 
-These estimates are preliminary and exclude the effort required to implement firmware corrections.
+These are my preliminary effort estimates and exclude the time required to implement firmware corrections.
 
-The estimate assumes access to the existing Proteus and AVR development environment. No additional hardware purchase or financial budget is assumed.
+My estimates assume access to the existing Proteus and AVR development environment. I have not assumed any additional hardware purchase or financial budget.
 
-Actual effort shall be recorded and the schedule adjusted when necessary.
+I will record the actual testing effort and adjust the schedule when necessary.
 
 ## 16. Test Monitoring and Control
 
 ### 16.1 Test Metrics
 
-The following metrics shall be collected:
+I will collect the following metrics:
 
 | Metric | Calculation or Description |
 |---|---|
@@ -553,9 +545,9 @@ The following metrics shall be collected:
 | Defect Count | Number of recorded defects by severity and status |
 | Testing Effort | Actual time spent on testing activities |
 
-Pass rate shall be reported as not applicable when no tests have been executed.
+I will report the pass rate as not applicable when no tests have been executed.
 
-A requirement group shall be considered fully verified only when all its mandatory conditions have satisfied the applicable verification criteria. Approved deviations shall be reported separately. Coverage against the 34 original instructor requirement groups shall also be reported separately from verification of additional requirement FR-19.
+I will consider a requirement group fully verified only when all its mandatory conditions satisfy the applicable verification criteria. I will report approved deviations separately and distinguish coverage of the 34 original instructor requirement groups from verification of supplementary requirement FR-19.
 
 ### 16.2 Test Status Definitions
 
@@ -568,9 +560,7 @@ A requirement group shall be considered fully verified only when all its mandato
 
 ### 16.3 Test Progress Reporting
 
-Test progress shall be reviewed at the end of each testing session or completed test cycle.
-
-Reports shall include:
+I will review test progress at the end of each testing session or completed test cycle. My reports will include:
 
 - Test execution progress.
 - Passed, failed, blocked and unexecuted tests.
@@ -582,7 +572,7 @@ Reports shall include:
 
 ### 16.4 Test Control
 
-When testing deviates from the plan, corrective actions may include:
+When testing deviates from the plan, I may take the following corrective actions:
 
 - Reprioritizing test cases.
 - Revising the schedule.
@@ -591,15 +581,11 @@ When testing deviates from the plan, corrective actions may include:
 - Expanding tests around affected functionality.
 - Updating the regression test scope.
 
-All significant changes to the approved test plan shall be documented.
+I will document all significant changes to the approved test plan.
 
 ## 17. Configuration and Evidence Management
 
-Git and GitHub shall be used to maintain traceable versions of firmware and QA documentation.
-
-The original firmware baseline shall be preserved until initial testing evidence has been recorded.
-
-Firmware corrections shall be introduced through controlled commits or branches following approval.
+I will use Git and GitHub to maintain traceable versions of the firmware and QA documentation. I will preserve the original firmware baseline until initial testing evidence has been recorded, and introduce firmware corrections through controlled commits or branches following approval.
 
 Test execution evidence may include:
 
@@ -610,11 +596,11 @@ Test execution evidence may include:
 - Driver test logs.
 - Observations recorded during execution.
 
-Evidence should use consistent naming, such as:
+I will use consistent evidence naming, such as:
 
 `TC-019_Run-01_Motor-Timing.png`
 
-Each execution record shall identify the corresponding test case, test date, firmware version and evidence location.
+I will record the corresponding test case, test date, firmware version and evidence location for each execution.
 
 ## 18. Test Deliverables
 
@@ -622,13 +608,14 @@ Each execution record shall identify the corresponding test case, test date, fir
 |---|---|---|
 | Requirements.md | Approved software requirements baseline | Published |
 | Test-Plan.md | Testing strategy and management plan | Published |
+| [Test-Conditions.md](Test-Conditions.md) | Approved v1.0: 162 test conditions mapped to all 35 requirement groups | Published |
 | Test-Cases.md | Detailed manual and driver verification test cases | Planned |
 | Traceability-Matrix.md | Mapping between requirements and tests | Planned |
 | Defect-Reports.md | Static findings and reproduced defect reports | Planned |
 | Test-Execution-Report.md | Documented test execution and completion results | Planned |
 | Evidence/ | Supporting simulation and testing evidence | Planned |
 
-The existing `Docs/test-cases.md` file contains 24 test cases currently marked as Not run. It shall be retained as a historical test design record while the new QA test suite is reviewed and developed.
+I will retain the existing `Docs/test-cases.md` file, which contains 24 test cases marked as Not run, as a historical record while I review and develop the new QA test suite.
 
 ## 19. Assumptions and Constraints
 
@@ -650,7 +637,7 @@ The existing `Docs/test-cases.md` file contains 24 test cases currently marked a
 ## 20. References
 
 1. Eng. Mohamed Tarek, Final Project — Door Locker Security System, original embedded systems course specification.
-2. [Software Requirements Specification, Version 1.1](Requirements.md).
+2. [Software Requirements Specification, Version 1.2](Requirements.md) (editorial revision of the approved v1.1 requirements baseline).
 3. [ISTQB Certified Tester Foundation Level Syllabus v4.0.1](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf), particularly Chapters 1, 3, 4 and 5.
 4. ATmega32 microcontroller datasheet.
 5. Door Locker Security System GitHub repository and associated implementation documentation.
@@ -669,3 +656,4 @@ The existing `Docs/test-cases.md` file contains 24 test cases currently marked a
 | 0.2 | 25 December 2026 | Bahaa Magdy | Simplified scope and contextual statements to align with the educational purpose of the project while retaining relevant simulation limitations. |
 | 1.0 | 25 December 2026 | Bahaa Magdy | Approved test plan published to the project repository. |
 | 1.1 | 25 December 2026 | Bahaa Magdy | Approved revision aligning the test plan with clarified acceptance criteria and additional requirement FR-19. |
+| 1.2 | 25 December 2026 | Bahaa Magdy | Approved editorial revision for clarity and ownership of testing activities; added Test-Conditions.md to the deliverables. Testing scope, strategy and acceptance criteria remain unchanged. |

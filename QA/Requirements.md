@@ -8,17 +8,17 @@
 | Project | Door Locker Security System |
 | Document | Software Requirements Specification |
 | Author | Bahaa Magdy |
-| Version | 1.1 |
+| Version | 1.2 |
 | Date | 25 December 2026 |
-| Status | Approved educational project baseline; all six initial clarifications resolved |
+| Status | Approved — editorial revision of v1.1; all six initial clarifications remain resolved |
 | Requirements Source | Final_Project.pdf |
 | Specification Author | Eng. Mohamed Tarek |
 
 ## 2. Purpose
 
-This document defines the system, functional and software driver requirements for the Door Locker Security System based on the original instructor-provided project specification.
+I prepared this specification to document the system, functional and software driver requirements of the Door Locker Security System, based on the original project specification provided by Eng. Mohamed Tarek.
 
-It establishes a structured test basis for:
+I use these requirements as the test basis for:
 
 - Requirements analysis.
 - Test planning.
@@ -27,13 +27,11 @@ It establishes a structured test basis for:
 - Software verification and validation.
 - Defect identification and reporting.
 
-This project is intended for educational purposes to demonstrate embedded software development, peripheral driver implementation, layered architecture and inter-ECU communication. Verification and validation activities are limited to the instructor's specification and the Proteus simulation environment, supported by static review of the firmware and documentation. Production readiness and physical deployment are outside the project scope. Proposed software quality enhancements are not additional mandatory acceptance criteria for the original course project.
+I developed this project as part of my embedded systems course to gain practical experience in embedded software development, peripheral drivers, layered architecture and inter-ECU communication. My verification and validation activities focus on the instructor's specification, the Proteus simulation and static review of the firmware and documentation. This is an educational project, not a product intended for production or physical deployment. The optional quality enhancements listed in Section 9 are not additional mandatory acceptance criteria.
 
 ## 3. System Overview
 
-The Door Locker Security System is a password-controlled embedded system designed using two ATmega32 microcontrollers communicating through UART.
-
-The system consists of two electronic control units:
+I designed the Door Locker Security System as a password-controlled embedded system using two ATmega32 microcontrollers communicating through UART. The system consists of two electronic control units:
 
 ### 3.1 HMI ECU
 
@@ -97,13 +95,13 @@ The Control ECU is responsible for system processing, password validation, EEPRO
 | FR-17 | The system shall not accept keypad input during the security lockout period. | Page 5 |
 | FR-18 | After completion of the security lockout period, the system shall deactivate the alarm and return to the main menu. | Page 5 |
 
-### 5.6 Password Persistence — Additional Agreed Requirement
+### 5.6 Password Persistence — Supplementary Requirement
 
 | ID | Requirement | Source |
 |---|---|---|
-| FR-19 | Following a system restart or power cycle, if a previously confirmed valid password is stored in EEPROM, the system shall reuse that password and proceed to the main menu without requesting password creation again. Subsequent authentication shall use the stored password. If no valid initialized password exists on first use, the password creation process shall be initiated. | Project-owner-approved clarification CLR-02 |
+| FR-19 | Following a system restart or power cycle, if a previously confirmed valid password is stored in EEPROM, the system shall reuse that password and proceed to the main menu without requesting password creation again. Subsequent authentication shall use the stored password. If no valid initialized password exists on first use, the password creation process shall be initiated. | Project clarification CLR-02 |
 
-FR-19 is an additional educational project requirement, not an explicit requirement in the original instructor specification.
+I included FR-19 as a supplementary requirement for this educational project. It is separate from the original instructor specification.
 
 ## 6. Software Driver Requirements
 
@@ -272,14 +270,14 @@ All three functions shall have a `void` return type.
 | Functional Requirements — instructor specification | 18 |
 | Software Driver Requirements | 12 |
 | Subtotal — original instructor requirement groups | 34 |
-| Additional Agreed Functional Requirement (FR-19) | 1 |
+| Supplementary Functional Requirement (FR-19) | 1 |
 | **Total — agreed educational baseline** | **35** |
 
 Each driver requirement group may contain multiple individually verifiable conditions.
 
 ## 8. Requirements Clarifications
 
-The following decisions have been agreed by the project owner to establish clear acceptance criteria. Decisions beyond the instructor specification are identified separately.
+During requirements analysis, I resolved the following points to establish clear acceptance criteria for testing. Any decision that extends the original instructor specification is identified separately.
 
 | ID | Resolution | Status |
 |---|---|---|
@@ -300,7 +298,7 @@ The following decisions have been agreed by the project owner to establish clear
 | Buzzer activation | FR-15 | 60 s | ±1 s | 59–61 s |
 | LCD lockout error message | FR-16 | 60 s | ±1 s | 59–61 s |
 
-The acceptance ranges are inclusive and are project-owner-approved QA tolerances. They are not stated in the original instructor specification. Measure using simulation time with sufficient resolution.
+I defined these inclusive tolerance ranges for the simulation-based QA assessment; the original instructor specification does not specify timing tolerances. Measurements shall use simulation time with sufficient resolution.
 
 ### 8.2 LCD Message Acceptance Criteria
 
@@ -310,7 +308,7 @@ Implementation-specific behavior shall not automatically be considered an approv
 
 ## 9. Proposed Quality Enhancements
 
-The following optional software-focused enhancements are outside the explicitly defined instructor requirements and may be considered for educational development and QA practice. They do not expand the mandatory acceptance criteria of the original course project.
+I identified the following optional software improvements as opportunities for further embedded software development and QA practice. They are not part of the instructor's mandatory requirements and do not change the acceptance criteria for the course project.
 
 - UART and I2C communication timeouts.
 - Improved fault handling and recovery.
@@ -320,13 +318,13 @@ The following optional software-focused enhancements are outside the explicitly 
 - Automated software unit testing.
 - Continuous integration using GitHub Actions.
 
-Additional physical hardware, physical door position verification and production-grade security evaluation are outside the scope of this educational simulation project.
+I have kept these proposed improvements software-focused because the project is evaluated in Proteus. Physical door position verification, additional hardware and production-grade security evaluation are not part of this educational simulation project.
 
 ## 10. Requirements Traceability and Verification
 
-Each requirement shall be referenced by its unique identifier in applicable test documentation.
+I will maintain traceability by referencing each requirement's unique identifier in the applicable test documentation.
 
-The following verification methods may be used:
+Verification methods may include:
 
 - Static requirements review.
 - Source-code inspection.
@@ -337,7 +335,7 @@ The following verification methods may be used:
 - State transition testing.
 - Fault injection and recovery testing where applicable within the simulation and agreed test scope.
 
-Detailed test coverage, execution results and defect information shall be maintained in separate QA documents.
+I will maintain detailed test coverage, execution results and defect information in separate QA documents.
 
 ## 11. Reference
 
@@ -350,3 +348,4 @@ Eng. Mohamed Tarek, Final Project — Door Locker Security System, original embe
 | 0.1 | 25 December 2026 | Bahaa Magdy | Initial draft derived from the original instructor specification. |
 | 1.0 | 25 December 2026 | Bahaa Magdy | Approved educational project baseline; clarified simulation scope and removed door position sensors from proposed enhancements. |
 | 1.1 | 25 December 2026 | Bahaa Magdy | Approved revision recording all six clarification decisions and adding FR-19 as a supplementary requirement. |
+| 1.2 | 25 December 2026 | Bahaa Magdy | Approved editorial revision for clarity and readability; no changes to requirement groups or acceptance criteria. |
