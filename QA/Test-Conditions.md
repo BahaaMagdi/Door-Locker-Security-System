@@ -9,8 +9,8 @@
 | Document | Test Conditions |
 | Document ID | COND-DLSS-001 |
 | Author | Bahaa Magdy |
-| Version | 1.0 |
-| Date | 25 December 2026 |
+| Version | 1.1 |
+| Date | 26 December 2026 |
 | Status | Approved |
 | Requirements baseline | Requirements.md v1.1 |
 | Test plan baseline | Test-Plan.md v1.1 |
@@ -24,7 +24,7 @@ The test basis consists of:
 - [Requirements.md](Requirements.md), version 1.1 — primary basis for expected behavior.
 - [Test-Plan.md](Test-Plan.md), version 1.1 — testing scope, approaches and acceptance criteria.
 - `Final_Project.pdf` — original instructor specification.
-- [Existing test cases](../Docs/test-cases.md) — historical reference.
+- [Legacy Test Cases](../Docs/Archive/Legacy-Test-Cases.md) — superseded preliminary test cases retained for historical reference.
 - HMI ECU and Control ECU source code and the Proteus simulation — supporting technical evidence.
 
 Where implementation behavior differs from the approved requirements, the requirements determine the expected results.
@@ -192,3 +192,10 @@ All 35 requirement groups (100%) are mapped to test conditions. This is test ana
 Detailed test cases will be defined in Test-Cases.md using the condition IDs and approved requirements. A single test case may cover multiple conditions, and a single condition may require multiple test cases. The Requirements Traceability Matrix will associate requirements, conditions, test cases and subsequent results or defects.
 
 New detailed test cases will initially be assigned the status `Not Run`. Static findings will remain distinguishable from defects reproduced during dynamic testing.
+
+## 11. Revision History
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 25 December 2026 | Bahaa Magdy | Initial approved test conditions covering all 35 requirement groups and 162 test conditions. |
+| 1.1 | 26 December 2026 | Bahaa Magdy | Editorial revision updating the legacy test cases reference. All 162 approved test conditions remain unchanged. |

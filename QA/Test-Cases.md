@@ -9,8 +9,8 @@
 | Document | Software Test Cases |
 | Document ID | TC-DLSS-001 |
 | Author | Bahaa Magdy |
-| Version | 1.0 |
-| Date | 25 December 2026 |
+| Version | 1.1 |
+| Date | 26 December 2026 |
 | Status | Approved |
 | Requirements baseline | Requirements.md v1.2 |
 | Test plan baseline | Test-Plan.md v1.2 |
@@ -30,7 +30,7 @@ The test basis consists of:
 - [Test-Conditions.md](Test-Conditions.md), v1.0 (based on v1.1; v1.2 changes wording only and preserves the technical baseline).
 - Final_Project.pdf — original instructor specification.
 - HMI and Control ECU source code and Proteus simulation.
-- [Existing test cases](../Docs/test-cases.md) — historical reference, retained unchanged.
+- [Legacy Test Cases](../Docs/Archive/Legacy-Test-Cases.md) — superseded preliminary test cases retained for historical reference only.
 
 Expected results are derived from the approved requirements, not from current firmware behavior. These are test specifications, not execution results. Static findings and dynamically reproduced defects will be distinguished during reporting.
 
@@ -1432,3 +1432,4 @@ The current design baseline contains no execution verdicts. Record results durin
 | Version | Date | Author | Description |
 |---|---|---|---|
 | 1.0 | 25 December 2026 | Bahaa Magdy | Initial approved test suite covering all 162 test conditions across 35 requirement groups. |
+| 1.1 | 26 December 2026 | Bahaa Magdy | Editorial revision updating the legacy test cases reference. All approved test case specifications, expected results and execution criteria remain unchanged. |

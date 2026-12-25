@@ -9,8 +9,8 @@
 | Document | Software Test Plan |
 | Document ID | TP-DLSS-001 |
 | Author | Bahaa Magdy |
-| Version | 1.2 |
-| Date | 25 December 2026 |
+| Version | 1.3 |
+| Date | 26 December 2026 |
 | Status | Approved |
 | Requirements Baseline | Requirements.md v1.2 (editorial revision of approved v1.1; requirements unchanged) |
 | Testing Approach | Risk-Based, Requirements-Based Testing |
@@ -68,7 +68,7 @@ I will use the following documents and technical artifacts during test analysis 
 | `Final_Project.pdf` | Original instructor-provided project specification |
 | [Requirements.md](Requirements.md) | Software Requirements Specification, Version 1.2 (editorial revision; v1.1 requirements unchanged) |
 | [README.md](../README.md) | System architecture and implementation documentation |
-| [Existing test cases](../Docs/test-cases.md) | Previously designed functional test cases |
+| [Legacy Test Cases](../Docs/Archive/Legacy-Test-Cases.md) | Superseded preliminary functional test cases retained for historical reference |
 | HMI ECU source code | Application and peripheral driver implementation |
 | Control ECU source code | Application and peripheral driver implementation |
 | Proteus project | System simulation and peripheral connections |
@@ -608,14 +608,15 @@ I will record the corresponding test case, test date, firmware version and evide
 |---|---|---|
 | Requirements.md | Approved software requirements baseline | Published |
 | Test-Plan.md | Testing strategy and management plan | Published |
-| [Test-Conditions.md](Test-Conditions.md) | Approved v1.0: 162 test conditions mapped to all 35 requirement groups | Published |
-| Test-Cases.md | Detailed manual and driver verification test cases | Planned |
-| Traceability-Matrix.md | Mapping between requirements and tests | Planned |
+| Test-Conditions.md | Approved test conditions | Published |
+| Test-Cases.md | Detailed manual and driver verification test cases | Published |
+| Traceability-Matrix.md | Requirements and test traceability | Published |
+| Test-Environment.md | Environment configuration and verification record | Published |
 | Defect-Reports.md | Static findings and reproduced defect reports | Planned |
-| Test-Execution-Report.md | Documented test execution and completion results | Planned |
-| Evidence/ | Supporting simulation and testing evidence | Planned |
+| Test-Execution-Report.md | Documented test execution results | Planned |
+| Evidence/ | Supporting setup and execution evidence | Setup evidence published; execution evidence pending |
 
-I will retain the existing `Docs/test-cases.md` file, which contains 24 test cases marked as Not run, as a historical record while I review and develop the new QA test suite.
+I retained the 24 preliminary test cases in [Legacy-Test-Cases.md](../Docs/Archive/Legacy-Test-Cases.md) as a historical record. These test cases have been superseded by the approved 45-case test suite and are not used as the acceptance or execution baseline for formal testing.
 
 ## 19. Assumptions and Constraints
 
@@ -646,7 +647,7 @@ I will retain the existing `Docs/test-cases.md` file, which contains 24 test cas
 
 | Role | Name | Status |
 |---|---|---|
-| Project Owner | Bahaa Magdy | Approved — 25 December 2026 |
+| Project Owner | Bahaa Magdy | Approved — 26 December 2026 |
 
 ## 22. Revision History
 
@@ -657,3 +658,4 @@ I will retain the existing `Docs/test-cases.md` file, which contains 24 test cas
 | 1.0 | 25 December 2026 | Bahaa Magdy | Approved test plan published to the project repository. |
 | 1.1 | 25 December 2026 | Bahaa Magdy | Approved revision aligning the test plan with clarified acceptance criteria and additional requirement FR-19. |
 | 1.2 | 25 December 2026 | Bahaa Magdy | Approved editorial revision for clarity and ownership of testing activities; added Test-Conditions.md to the deliverables. Testing scope, strategy and acceptance criteria remain unchanged. |
+| 1.3 | 26 December 2026 | Bahaa Magdy | Editorial revision to update archived test case references and published deliverable statuses. Testing scope, strategy and acceptance criteria remain unchanged. |

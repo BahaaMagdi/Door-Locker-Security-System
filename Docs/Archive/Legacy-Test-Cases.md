@@ -1,8 +1,19 @@
 # Test Cases: Door Locker Security System
 
+> **Status: Superseded — Historical Reference Only**
+>
+> This document contains the 24 preliminary test cases
+> developed before the formal QA process.
+>
+> It is retained for historical reference and is not the
+> acceptance or execution baseline for the current QA cycle.
+>
+> Refer to the [approved Test Cases](../../QA/Test-Cases.md)
+> for the current test suite.
+
 Manual test cases for the two-ECU Door Locker Security System, run in the Proteus simulation.
 
-Visual evidence for the main flows (password creation, door cycle, lockout) is shown in the demo GIF in the [README](../README.md).
+Visual evidence for the main flows (password creation, door cycle, lockout) is shown in the demo GIF in the [README](../../README.md).
 
 ## Test Environment
 

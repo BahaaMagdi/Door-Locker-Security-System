@@ -28,7 +28,7 @@ https://github.com/user-attachments/assets/23459ca9-f73b-4510-8875-02a99a4dbe7e
 - [Motor Speed Note](#motor-speed-note)
 - [Reading Motor Speed in Simulation](#reading-motor-speed-in-simulation)
 - [Getting Started](#getting-started)
-- [Test Scenarios](#test-scenarios)
+- [Quality Assurance and Software Testing](#quality-assurance-and-software-testing)
 - [Possible Improvements](#possible-improvements)
 - [Author](#author)
 
@@ -200,36 +200,34 @@ The simulation uses a simple DC motor model, which has no RPM or speed readout. 
 
 ---
 
-## Test Scenarios
+## Quality Assurance and Software Testing
 
-The table below lists every test scenario with its expected result. The full breakdown of each test case, including preconditions, step-by-step instructions, and result tracking, is in [Docs/test-cases.md](Docs/test-cases.md).
+I developed a structured, requirements-based and risk-based testing process aligned with ISTQB CTFL v4 principles to evaluate the Door Locker Security System against its approved educational requirements.
 
-| ID | Scenario | Expected result |
-|----|----------|-----------------|
-| TC-01 | Create password with matching entries | Password saved, main menu shown |
-| TC-02 | Create password with mismatching entries | Creation flow repeats |
-| TC-03 | Create password with mismatching entries three times in a row | Password creation is invalid, the LCD shows "ERROR INVALID MATCH", and the keypad stays locked until the system is restarted |
-| TC-04 | Type password digits | One `*` appears per digit and the digits are never shown |
-| TC-05 | Open door with correct password | Door unlocks, holds, then locks, with LCD messages |
-| TC-06 | Open door with wrong password, then correct on retry | Door opens on the successful attempt |
-| TC-07 | Open door with two wrong passwords, correct on the third | Door opens on the last allowed attempt, with no buzzer |
-| TC-08 | Open door with three consecutive wrong passwords | Buzzer on for 1 min, error shown, keypad locked, then back to the main menu |
-| TC-09 | Two wrong attempts, one success, then wrong attempts again | The attempt counter resets after the success |
-| TC-10 | Press keys during the 1-minute lockout | No input is accepted |
-| TC-11 | Wait for the lockout to end | Buzzer turns off after about 60 s and the main menu returns |
-| TC-12 | Enter the correct password right after a lockout | Door opens normally |
-| TC-13 | Change password with correct current password | New password creation flow starts |
-| TC-14 | Change password: wrong current password, then correct on retry | Creation flow starts on the successful attempt |
-| TC-15 | Change password with three consecutive wrong passwords | Buzzer on for 1 min, error shown, keypad locked, then back to the main menu |
-| TC-16 | Open door with the old password after a change | Old password is rejected |
-| TC-17 | Open door with the new password after a change | Door opens |
-| TC-18 | Change password with mismatching new entries | Creation flow repeats (whether the old password stays valid is recorded in the test document) |
-| TC-19 | Time a full door cycle | About 15 s clockwise, 3 s hold, about 15 s anticlockwise, with the right LCD message in each phase |
-| TC-20 | Check motor direction during the cycle | Motor animation turns CW while unlocking and CCW while locking |
-| TC-21 | Press keys other than `+` or `-` at the main menu | Keys are ignored and the menu stays displayed |
-| TC-22 | Press non-digit keys while entering a password | Actual behavior is recorded in the test document |
-| TC-23 | Press Enter before five digits are entered | Actual behavior is recorded in the test document |
-| TC-24 | Reset both microcontrollers after setting a password | Password remains stored in the EEPROM (firmware behavior after reset is recorded in the test document) |
+### QA Scope
+
+- 35 requirement groups.
+- 162 test conditions.
+- 45 approved test cases.
+- Static, component, integration and functional system testing.
+- Requirements traceability and evidence-based verification.
+- Controlled firmware baseline and reproducible Proteus test environment.
+
+### QA Documentation
+
+| Document | Description |
+|---|---|
+| [Requirements Specification](QA/Requirements.md) | Approved functional, system and software driver requirements |
+| [Test Plan](QA/Test-Plan.md) | Test strategy, scope, priorities, risks and acceptance criteria |
+| [Test Conditions](QA/Test-Conditions.md) | Test conditions derived from the approved requirements |
+| [Test Cases](QA/Test-Cases.md) | Detailed test procedures and expected results |
+| [Requirements Traceability Matrix](QA/Traceability-Matrix.md) | Traceability between requirements, test conditions and test cases |
+| [Test Environment Record](QA/Test-Environment.md) | Firmware baseline, build configuration, simulation setup and environment verification |
+| [Test Environment Evidence — Run01](QA/Evidence/Run01/Setup/) | Build logs, configuration screenshots, firmware integrity records and setup validation evidence |
+
+The approved test suite is the authoritative reference for formal test execution. Test case specifications and requirements coverage do not, by themselves, indicate successful test execution.
+
+The [legacy test cases](Docs/Archive/Legacy-Test-Cases.md) are retained for historical reference only and have been superseded by the approved QA test suite.
 
 ---
 
