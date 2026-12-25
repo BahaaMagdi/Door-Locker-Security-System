@@ -1,0 +1,65 @@
+20:26:13 **** Build of configuration Debug for project HMI_ECU ****
+make all 
+Building file: ../MCAL/gpio.c
+Invoking: AVR Compiler
+avr-gcc -I"D:/Embedded_Systems/DoorLocker-QA-Baseline/HMI_ECU" -Wall -g2 -gstabs -Os -fpack-struct -fshort-enums -ffunction-sections -fdata-sections -std=gnu99 -funsigned-char -funsigned-bitfields -mmcu=atmega32 -DF_CPU=8000000UL -MMD -MP -MF"MCAL/gpio.d" -MT"MCAL/gpio.o" -c -o "MCAL/gpio.o" "../MCAL/gpio.c"
+Finished building: ../MCAL/gpio.c
+ 
+Building file: ../MCAL/timer_1.c
+Invoking: AVR Compiler
+avr-gcc -I"D:/Embedded_Systems/DoorLocker-QA-Baseline/HMI_ECU" -Wall -g2 -gstabs -Os -fpack-struct -fshort-enums -ffunction-sections -fdata-sections -std=gnu99 -funsigned-char -funsigned-bitfields -mmcu=atmega32 -DF_CPU=8000000UL -MMD -MP -MF"MCAL/timer_1.d" -MT"MCAL/timer_1.o" -c -o "MCAL/timer_1.o" "../MCAL/timer_1.c"
+../MCAL/timer_1.c: In function 'Timer1_setCallBack':
+../MCAL/timer_1.c:100: warning: function return types not compatible due to 'volatile'
+Finished building: ../MCAL/timer_1.c
+ 
+Building file: ../MCAL/uart.c
+Invoking: AVR Compiler
+avr-gcc -I"D:/Embedded_Systems/DoorLocker-QA-Baseline/HMI_ECU" -Wall -g2 -gstabs -Os -fpack-struct -fshort-enums -ffunction-sections -fdata-sections -std=gnu99 -funsigned-char -funsigned-bitfields -mmcu=atmega32 -DF_CPU=8000000UL -MMD -MP -MF"MCAL/uart.d" -MT"MCAL/uart.o" -c -o "MCAL/uart.o" "../MCAL/uart.c"
+Finished building: ../MCAL/uart.c
+ 
+Building file: ../HAL/keypad.c
+Invoking: AVR Compiler
+avr-gcc -I"D:/Embedded_Systems/DoorLocker-QA-Baseline/HMI_ECU" -Wall -g2 -gstabs -Os -fpack-struct -fshort-enums -ffunction-sections -fdata-sections -std=gnu99 -funsigned-char -funsigned-bitfields -mmcu=atmega32 -DF_CPU=8000000UL -MMD -MP -MF"HAL/keypad.d" -MT"HAL/keypad.o" -c -o "HAL/keypad.o" "../HAL/keypad.c"
+Finished building: ../HAL/keypad.c
+ 
+Building file: ../HAL/lcd.c
+Invoking: AVR Compiler
+avr-gcc -I"D:/Embedded_Systems/DoorLocker-QA-Baseline/HMI_ECU" -Wall -g2 -gstabs -Os -fpack-struct -fshort-enums -ffunction-sections -fdata-sections -std=gnu99 -funsigned-char -funsigned-bitfields -mmcu=atmega32 -DF_CPU=8000000UL -MMD -MP -MF"HAL/lcd.d" -MT"HAL/lcd.o" -c -o "HAL/lcd.o" "../HAL/lcd.c"
+../HAL/lcd.c: In function 'LCD_intgerToString':
+../HAL/lcd.c:205: warning: implicit declaration of function 'itoa'
+../HAL/lcd.c: In function 'LCD_moveCursor':
+../HAL/lcd.c:164: warning: 'lcd_memory_address' may be used uninitialized in this function
+Finished building: ../HAL/lcd.c
+ 
+Building file: ../APP/MC1_HMI_ECU.c
+Invoking: AVR Compiler
+avr-gcc -I"D:/Embedded_Systems/DoorLocker-QA-Baseline/HMI_ECU" -Wall -g2 -gstabs -Os -fpack-struct -fshort-enums -ffunction-sections -fdata-sections -std=gnu99 -funsigned-char -funsigned-bitfields -mmcu=atmega32 -DF_CPU=8000000UL -MMD -MP -MF"APP/MC1_HMI_ECU.d" -MT"APP/MC1_HMI_ECU.o" -c -o "APP/MC1_HMI_ECU.o" "../APP/MC1_HMI_ECU.c"
+Finished building: ../APP/MC1_HMI_ECU.c
+ 
+Building target: HMI_ECU.elf
+Invoking: AVR C Linker
+avr-gcc -Wl,-Map,HMI_ECU.map -mmcu=atmega32 -o "HMI_ECU.elf"  ./MCAL/gpio.o ./MCAL/timer_1.o ./MCAL/uart.o  ./HAL/keypad.o ./HAL/lcd.o  ./APP/MC1_HMI_ECU.o   
+Finished building target: HMI_ECU.elf
+ 
+Invoking: AVR Create Extended Listing
+avr-objdump -h -S HMI_ECU.elf  >"HMI_ECU.lss"
+Finished building: HMI_ECU.lss
+ 
+Invoking: Print Size
+avr-size --format=avr --mcu=atmega32 HMI_ECU.elf
+AVR Memory Usage
+----------------
+Device: atmega32
+
+Program:    3426 bytes (10.5% Full)
+(.text + .data + .bootloader)
+
+Data:        152 bytes (7.4% Full)
+(.data + .bss + .noinit)
+
+
+Finished building: sizedummy
+ 
+
+20:26:15 Build Finished. 0 errors, 3 warnings. (took 2s.13ms)
+

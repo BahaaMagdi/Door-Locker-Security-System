@@ -6,7 +6,7 @@
 |---|---|
 | Project | Door Locker Security System |
 | Document | Test Environment Record |
-| Version | 1.0 |
+| Version | 1.1 |
 | Author | Bahaa Magdy |
 | Date | 25 December 2026 |
 | Test execution cycle | Run01 |
@@ -306,30 +306,32 @@ The following sequence establishes the test environment for a reproducible test 
 
 ## 12. Setup Evidence Register
 
-Setup evidence is maintained locally within the test execution directory under `Evidence/Setup/`.
+I retained the original setup evidence locally under `Evidence/Setup/` in the isolated test execution directory. Repository copies are maintained under [Evidence/Run01/Setup/](Evidence/Run01/Setup/).
 
 | Evidence ID | Filename |
 |---|---|
-| ENV-001 | source-commit.txt |
-| ENV-002 | HMI_ECU_cproject.diff |
-| ENV-003 | Eclipse_AVR_Toolchain_Paths.png |
-| ENV-004 | Eclipse_HMI_ECU_Target_Settings.png |
-| ENV-005 | Eclipse_Control_ECU_Target_Settings.png |
-| ENV-006 | HMI_ECU_Debug_Build.txt |
-| ENV-007 | Control_ECU_Debug_Build.txt |
-| ENV-008 | firmware-sha256.txt |
-| ENV-009 | Proteus_HMI_ECU_Configuration.png |
-| ENV-010 | Proteus_Control_ECU_Configuration.png |
-| ENV-011 | Proteus_Startup_Log.png |
-| ENV-012 | EEPROM_Before_Reset.png |
-| ENV-013 | EEPROM_Reset_Confirmation.png |
-| ENV-014 | EEPROM_After_Reset.png |
-| ENV-015 | Initial_System_Startup.png |
-| ENV-016 | Oscilloscope_Configuration.png |
-| ENV-017 | Logic_Analyser_Configuration.png |
-| ENV-018 | Logic_Analyser_Idle_Capture.png |
+| ENV-001 | [source-commit.txt](Evidence/Run01/Setup/source-commit.txt) |
+| ENV-002 | [HMI_ECU_cproject.diff](Evidence/Run01/Setup/HMI_ECU_cproject.diff) |
+| ENV-003 | [Eclipse_AVR_Toolchain_Paths.png](Evidence/Run01/Setup/Eclipse_AVR_Toolchain_Paths.png) |
+| ENV-004 | [Eclipse_HMI_ECU_Target_Settings.png](Evidence/Run01/Setup/Eclipse_HMI_ECU_Target_Settings.png) |
+| ENV-005 | [Eclipse_Control_ECU_Target_Settings.png](Evidence/Run01/Setup/Eclipse_Control_ECU_Target_Settings.png) |
+| ENV-006 | [HMI_ECU_Debug_Build.txt](Evidence/Run01/Setup/HMI_ECU_Debug_Build.txt) |
+| ENV-007 | [Control_ECU_Debug_Build.txt](Evidence/Run01/Setup/Control_ECU_Debug_Build.txt) |
+| ENV-008 | [firmware-sha256.txt](Evidence/Run01/Setup/firmware-sha256.txt) |
+| ENV-009 | [Proteus_HMI_ECU_Configuration.png](Evidence/Run01/Setup/Proteus_HMI_ECU_Configuration.png) |
+| ENV-010 | [Proteus_Control_ECU_Configuration.png](Evidence/Run01/Setup/Proteus_Control_ECU_Configuration.png) |
+| ENV-011 | [Proteus_Startup_Log.png](Evidence/Run01/Setup/Proteus_Startup_Log.png) |
+| ENV-012 | [EEPROM_Before_Reset.png](Evidence/Run01/Setup/EEPROM_Before_Reset.png) |
+| ENV-013 | [EEPROM_Reset_Confirmation.png](Evidence/Run01/Setup/EEPROM_Reset_Confirmation.png) |
+| ENV-014 | [EEPROM_After_Reset.png](Evidence/Run01/Setup/EEPROM_After_Reset.png) |
+| ENV-015 | [Initial_System_Startup.png](Evidence/Run01/Setup/Initial_System_Startup.png) |
+| ENV-016 | [Oscilloscope_Configuration.png](Evidence/Run01/Setup/Oscilloscope_Configuration.png) |
+| ENV-017 | [Logic_Analyser_Configuration.png](Evidence/Run01/Setup/Logic_Analyser_Configuration.png) |
+| ENV-018 | [Logic_Analyser_Idle_Capture.png](Evidence/Run01/Setup/Logic_Analyser_Idle_Capture.png) |
 
-All 18 evidence filenames were confirmed in the local setup directory.
+All 18 evidence files were copied into the repository. I verified each publication copy against its original using `cmp` before staging, with all 18 comparisons matching.
+
+The firmware checksum manifest references the local `Firmware/` artifacts. The firmware binaries remain outside this evidence publication.
 
 ## 13. Known Environment Limitations
 
@@ -388,3 +390,4 @@ Preliminary environment checks are not counted as formal test case results.
 | Version | Date | Author | Description |
 |---|---|---|---|
 | 1.0 | 25 December 2026 | Bahaa Magdy | Initial test environment preparation, baseline verification, fixture preparation and readiness assessment |
+| 1.1 | 25 December 2026 | Bahaa Magdy | Added repository evidence links and recorded evidence integrity verification; firmware baseline and test results unchanged |

@@ -1,0 +1,2 @@
+37e4d63aa5b6908970cf0137e56f3432df9bbff570b16f02d40d67f071d98416 *Firmware/Control_ECU-Baseline.elf
+316ef645c2885ec17b3ef56bfb3c0d70b37a8d63df6e0eb30968d6fe28dff133 *Firmware/HMI_ECU-Baseline.elf

@@ -1,0 +1,43 @@
+diff --git a/HMI_ECU/.cproject b/HMI_ECU/.cproject
+index 7dd9b68..1f9da8d 100644
+--- a/HMI_ECU/.cproject
++++ b/HMI_ECU/.cproject
+@@ -13,7 +13,7 @@
+ 				</extensions>
+ 			</storageModule>
+ 			<storageModule moduleId="cdtBuildSystem" version="4.0.0">
+-				<configuration artifactName="${ProjName}" buildArtefactType="de.innot.avreclipse.buildArtefactType.app" buildProperties="org.eclipse.cdt.build.core.buildArtefactType=de.innot.avreclipse.buildArtefactType.app,org.eclipse.cdt.build.core.buildType=org.eclipse.cdt.build.core.buildType.debug" description="" id="de.innot.avreclipse.configuration.app.debug.795415011" name="Debug" optionalBuildProperties="org.eclipse.cdt.docker.launcher.containerbuild.property.volumes=,org.eclipse.cdt.docker.launcher.containerbuild.property.selectedvolumes=" parent="de.innot.avreclipse.configuration.app.debug">
++				<configuration artifactName="${ProjName}" buildArtefactType="de.innot.avreclipse.buildArtefactType.app" buildProperties="org.eclipse.cdt.build.core.buildArtefactType=de.innot.avreclipse.buildArtefactType.app,org.eclipse.cdt.build.core.buildType=org.eclipse.cdt.build.core.buildType.debug" description="" id="de.innot.avreclipse.configuration.app.debug.795415011" name="Debug" optionalBuildProperties="org.eclipse.cdt.docker.launcher.containerbuild.property.selectedvolumes=,org.eclipse.cdt.docker.launcher.containerbuild.property.volumes=" parent="de.innot.avreclipse.configuration.app.debug">
+ 					<folderInfo id="de.innot.avreclipse.configuration.app.debug.795415011." name="/" resourcePath="">
+ 						<toolChain id="de.innot.avreclipse.toolchain.winavr.app.debug.507555340" name="AVR-GCC Toolchain" superClass="de.innot.avreclipse.toolchain.winavr.app.debug">
+ 							<option id="de.innot.avreclipse.toolchain.options.toolchain.objcopy.flash.app.debug.1742131454" name="Generate HEX file for Flash memory" superClass="de.innot.avreclipse.toolchain.options.toolchain.objcopy.flash.app.debug"/>
+@@ -30,7 +30,7 @@
+ 							<tool id="de.innot.avreclipse.tool.compiler.winavr.app.debug.1271543304" name="AVR Compiler" superClass="de.innot.avreclipse.tool.compiler.winavr.app.debug">
+ 								<option id="de.innot.avreclipse.compiler.option.debug.level.1929661004" name="Generate Debugging Info" superClass="de.innot.avreclipse.compiler.option.debug.level"/>
+ 								<option id="de.innot.avreclipse.compiler.option.optimize.683959827" name="Optimization Level" superClass="de.innot.avreclipse.compiler.option.optimize" value="de.innot.avreclipse.compiler.optimize.size" valueType="enumerated"/>
+-								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="de.innot.avreclipse.compiler.option.incpath.1354344255" superClass="de.innot.avreclipse.compiler.option.incpath" valueType="includePath">
++								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="de.innot.avreclipse.compiler.option.incpath.1354344255" name="Include Paths (-I)" superClass="de.innot.avreclipse.compiler.option.incpath" valueType="includePath">
+ 									<listOptionValue builtIn="false" value="&quot;${ProjDirPath}&quot;"/>
+ 								</option>
+ 								<inputType id="de.innot.avreclipse.compiler.winavr.input.472306764" name="C Source Files" superClass="de.innot.avreclipse.compiler.winavr.input"/>
+@@ -116,13 +116,16 @@
+ 	<storageModule moduleId="cdtBuildSystem" version="4.0.0">
+ 		<project id="MC1_HMI_ECU.de.innot.avreclipse.project.winavr.elf_2.1.0.191952527" name="AVR Cross Target Application" projectType="de.innot.avreclipse.project.winavr.elf_2.1.0"/>
+ 	</storageModule>
++	<storageModule moduleId="org.eclipse.cdt.core.LanguageSettingsProviders"/>
++	<storageModule moduleId="org.eclipse.cdt.make.core.buildtargets"/>
++	<storageModule moduleId="refreshScope"/>
+ 	<storageModule moduleId="scannerConfiguration">
+ 		<autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId=""/>
++		<scannerConfigBuildInfo instanceId="de.innot.avreclipse.configuration.app.debug.795415011;de.innot.avreclipse.configuration.app.debug.795415011.;de.innot.avreclipse.tool.compiler.winavr.app.debug.1271543304;de.innot.avreclipse.compiler.winavr.input.472306764">
++			<autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="de.innot.avreclipse.core.AVRGCCManagedMakePerProjectProfileC"/>
++		</scannerConfigBuildInfo>
+ 		<scannerConfigBuildInfo instanceId="de.innot.avreclipse.configuration.app.release.2051648500;de.innot.avreclipse.configuration.app.release.2051648500.;de.innot.avreclipse.tool.compiler.winavr.app.release.161793471;de.innot.avreclipse.compiler.winavr.input.1513601770">
+ 			<autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId="de.innot.avreclipse.core.AVRGCCManagedMakePerProjectProfileC"/>
+ 		</scannerConfigBuildInfo>
+ 	</storageModule>
+-	<storageModule moduleId="org.eclipse.cdt.core.LanguageSettingsProviders"/>
+-	<storageModule moduleId="org.eclipse.cdt.make.core.buildtargets"/>
+-	<storageModule moduleId="refreshScope"/>
+ </cproject>
+\ No newline at end of file
